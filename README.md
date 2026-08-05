@@ -181,8 +181,8 @@ GearUp-Engine/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/GearUp-Engine.git
-cd GearUp-Engine
+git clone https://github.com/<your-username>/gearUp-Engine.git
+cd gearUp-Engine
 ```
 
 ### 2. Backend setup
