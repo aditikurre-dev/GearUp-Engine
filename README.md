@@ -1,20 +1,16 @@
 <div align="center">
 
+# GearUp-Engine - A full-stack motorbike rental management system
+
 <img src="./assets/gearup-engine-logo-light.png" alt="GearUp-Engine logo" width="260"/>
-
-# GearUp-Engine
-
-**A full-stack motorbike rental management system**
 
 Book. Ride. Return. All in a few clicks.
 
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](#)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)](#)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](#)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 
-[Features](#-features) • [Tech stack](#-tech-stack) • [Getting started](#-getting-started) • [API](#-api-overview) • [Roadmap](#-roadmap) • [Contributing](#-contributing)
+[Features](#-features) • [Tech stack](#-tech-stack) • [Getting started](#-getting-started) • [API](#-api-overview) • [Roadmap](#-roadmap)
 
 </div>
 
