@@ -9,6 +9,7 @@ Book. Ride. Return. All in a few clicks.
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](#)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)](#)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](#)
+[![Vite](https://img.shields.io/badge/Vite-5.x-646CFF?logo=vite&logoColor=white)](#)
 
 [Features](#-features) • [Tech stack](#-tech-stack) • [Getting started](#-getting-started) • [API](#-api-overview) • [Roadmap](#-roadmap)
 
@@ -20,80 +21,168 @@ Book. Ride. Return. All in a few clicks.
 
 **GearUp-Engine** is a full-stack motorbike rental platform — a Spring Boot REST API paired with a React SPA. It gives riders fast, no-friction booking, and gives operators the core tools they need to run a fleet: inventory, bookings, users, and payments, built to scale from a single shop to a city-wide service.
 
-## ✨ Features
+## Features
 
-- 🏍️ **Bike inventory management** — add, update, and track availability across your fleet
-- 📅 **Real-time booking** — reserve a bike for a date range with live availability checks
-- 👤 **User authentication & roles** — JWT-based auth with separate flows for riders and admins
-- 💳 **Payment & billing** — rental cost calculation based on duration and bike category
-- 📊 **Admin dashboard** — manage bikes, view bookings, and monitor fleet utilization
-- 🔍 **Search & filters** — find bikes by location, type, price range, and availability
-- 📱 **Responsive UI** — works smoothly across desktop and mobile
+1. User Authentication & Profile Management
+Secure Login System: Role-based access control for normal riders and admin users.
+
+User-Scoped Profiles: Individual user profiles featuring unique, isolated profile picture/avatar uploading to prevent cross-account overlap.
+
+2. Booking & Rental History Dashboard
+Active Bookings Tracker: Real-time overview of current bike rentals, pick-up dates, drop-off dates, and duration calculations.
+
+Comprehensive History: Complete log of past and completed trips with status badges.
+
+3. Dynamic Date Extensions & Approvals
+Seamless Extension Requests: Riders can request date extensions directly from their dashboard.
+
+Admin Verification Workflow: Admins can review, Accept, or Reject incoming extension requests with automated status updates.
+
+Line-by-Line Extension Tracking: Full audit history logging multiple extension charges and days independently per booking.
+
+4. Automated Extension Payments
+Integrated Payment Flow: Seamless navigation to secure extension checkouts (Confirm & Pay).
+
+Instant Calculation: Dynamic computation of extra daily charges and updated total amounts.
+
+5. AI-Powered Help Chatbot
+Instant Support Assistant: A floating chat widget helping users navigate common concerns.
+
+Topic-Based Ticketing: Riders can select issues like Cancel Booking, Refund Pending, Bike Complaint, or Other Queries.
+
+Live AI Integration: Powered by LLMs to answer support questions contextually and automatically route unresolved queries to the admin control panel.
+
+6. Admin Control Panel
+System-Wide Oversight: Centralized dashboard for tracking all active rider bookings and trip details.
+
+Live Support Ticketing Hub: Real-time queue of support queries from the chatbot, allowing admins to instantly dispatch resolutions, process refunds, or cancel bookings.
+
+Trip Completion (Drop-off): Ability to mark rentals as completed and close active cycles.
+
+7. Dark Mode Support
+Theme Customization: Fully integrated light and dark mode styling with persistent user preferences across sessions.
 
 > Building something specific? Open an issue or check the [roadmap](#-roadmap) — contributions are welcome.
 
 ## 🛠 Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | Java 17, Spring Boot 3, Spring Security, Spring Data JPA |
-| Database | MySQL / PostgreSQL |
-| Frontend | React 18, React Router, Axios |
-| Styling | CSS Modules / Tailwind *(update to match your setup)* |
-| Auth | JWT (JSON Web Tokens) |
-| Build tools | Maven, npm |
+| Category | Technology / Tool | Purpose |
+| :--- | :--- | :--- |
+| **Frontend** | React.js (v18+) | Component-based UI and single-page routing |
+| **Routing** | React Router DOM | Client-side navigation across dashboards and gateways |
+| **Styling** | CSS Modules / Inline UI | Responsive layouts & Light/Dark mode themes |
+| **Backend** | Java 17+ & Spring Boot | Enterprise REST APIs and application logic |
+| **ORM & DB** | Spring Data JPA / H2 / MySQL | Database management and entity persistence |
+| **State / Cache** | Browser LocalStorage | Session management and isolated user-scoped profiles |
+| **AI / Support** | Groq / OpenAI LLM APIs | Intelligent chatbot for instant user concern resolution |
 
-## 🏗 Architecture
+---
 
-```
-┌──────────────┐        REST/JSON        ┌────────────────────┐        ┌────────────┐
-│   React SPA   │ ─────────────────────▶ │  Spring Boot API   │ ─────▶ │  Database  │
-│  (Frontend)   │ ◀───────────────────── │   (Backend)         │ ◀───── │            │
-└──────────────┘                         └────────────────────┘        └────────────┘
-```
+## System Architecture
+
+graph TD
+    %% Client Layer
+    subgraph Client Layer [Frontend - React.js SPA]
+        User[Rider / Admin User] -->|Interacts with UI| UI[React Components]
+        UI -->|Profile & Theme Data| LocalStorage[(Browser LocalStorage)]
+        UI -->|Chat Queries| Chatbot[AI Help Chatbot Widget]
+    end
+
+    %% Communication Layer
+    Chatbot -->|API Requests| API[Axios API Client]
+    UI -->|REST Calls / JSON| API
+
+    %% Backend Layer
+    subgraph Server Layer [Backend - Spring Boot REST API]
+        API -->|HTTP / REST| Controller[Spring Boot Controllers]
+        Controller -->|Business Logic| Service[Service Layer]
+        Service -->|Data Persistence| JPA[Spring Data JPA / Hibernate]
+    end
+
+    %% External & Database Layer
+    subgraph Storage & External Services
+        JPA -->|Reads/Writes| DB[(MySQL / H2 Database)]
+        Chatbot -.->|Prompt / Response| LLM[Groq / OpenAI LLM API]
+    end
+
+    %% Admin Feedback Loop
+    Controller -->|Support Tickets / Bookings| AdminPanel[Admin Dashboard]
+    AdminPanel -->|Accept/Reject / Drop-off| UI
 
 ## 📁 Project structure
 
 ```
-gearup-engine/
-├── backend/
-│   ├── src/main/java/com/gearupengine/
-│   │   ├── controller/       # REST controllers
-│   │   ├── service/          # Business logic
-│   │   ├── repository/       # Spring Data JPA repositories
-│   │   ├── model/            # Entities (Bike, Booking, User, ...)
-│   │   ├── security/         # JWT & auth config
-│   │   └── GearUpEngineApplication.java
-│   ├── src/main/resources/
-│   │   └── application.properties
+GearUp-Engine/
+│
+├── ApiRentalMotorcycle/          # Spring Boot Backend (Java)
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/example/demo
+│   │   │   │   ├── ApiRentalMotorcycleApplication.java
+│   │   │   │   ├── controller/    
+|   |   |   |   |   ├──  AuthController.java
+|   |   |   |   |   └── RentalController.java
+│   │   │   │   ├── model/           
+│   │   │   │   │   ├── Motorcycle.java
+│   │   │   │   │   ├── Reservation.java
+│   │   │   │   │   ├── Rider.java
+│   │   │   │   │   └── User.java
+│   │   │   │   ├── repository/      
+│   │   │   │   │   ├── MotorcycleRepository.java
+│   │   │   │   │   ├── ReservationRepository.java
+│   │   │   │   │   ├── RiderRepository.java
+│   │   │   │   │   └── UserRepository.java
+│   │   │   │   └── service/
+│   │   │   └── resources/
+│   │   │       └── application.properties
 │   └── pom.xml
+│
 ├── frontend/
+│   ├── public/
 │   ├── src/
 │   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/         # Axios API calls
-│   │   └── App.jsx
-│   ├── public/
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── Booking.jsx
+│   │   │   ├── ChatWidget.jsx
+│   │   │   ├── ExtendBooking.jsx
+│   │   │   ├── ExtensionPayment.jsx
+│   │   │   ├── ExtensionSuccess.jsx
+│   │   │   ├── Fleet.jsx
+│   │   │   ├── ForgotPassword.jsx
+│   │   │   ├── HelpChatbot.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Payment.jsx
+│   │   │   ├── PaymentSuccess.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── ResetPassword.jsx
+│   │   │   └── RiderDetails.jsx
+│   │   ├── api.js
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
 │   └── package.json
 └── README.md
 ```
 
 *(Adjust this tree once your actual folder layout is finalized — this reflects a typical Spring Boot + React split.)*
 
-## 🚀 Getting started
+## Installation and Setup
 
 ### Prerequisites
 
-- Java 17+
-- Maven 3.8+
-- Node.js 18+ and npm
-- MySQL or PostgreSQL running locally (or a connection string to a hosted instance)
+- JDK 17
+- Springboot
+- MySQL Server
+- Git
+- VS Code / Eclipse
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/gearup-engine.git
-cd gearup-engine
+git clone https://github.com/<your-username>/GearUp-Engine.git
+cd GearUp-Engine
 ```
 
 ### 2. Backend setup
