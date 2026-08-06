@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import API from './api';
+import API from '../api';
 
 export default function HelpChatbot() {
     const [isOpen, setIsOpen] = useState(false);

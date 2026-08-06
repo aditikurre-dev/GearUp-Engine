@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import API from './api';
+import API from '../api';
 
 export default function Profile() {
     const [username, setUsername] = useState('');

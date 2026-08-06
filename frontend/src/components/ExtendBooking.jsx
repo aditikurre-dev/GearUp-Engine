@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import API from './api';
+import API from '../api';
 
 export default function ExtendBooking() {
     const location = useLocation();

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import API from './api';
+import API from '../api';
 
 export default function ResetPassword() {
     const [newPassword, setNewPassword] = useState('');
