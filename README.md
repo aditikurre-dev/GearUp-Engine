@@ -181,7 +181,7 @@ GearUp-Engine/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/gearUp-Engine.git
+git clone https://github.com/aditikurre-dev/gearUp-Engine.git
 cd gearUp-Engine
 ```
 
