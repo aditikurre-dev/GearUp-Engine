@@ -80,34 +80,24 @@ Theme Customization: Fully integrated light and dark mode styling with persisten
 
 ## System Architecture
 
-graph TD
-    %% Client Layer
-    subgraph Client Layer [Frontend - React.js SPA]
-        User[Rider / Admin User] -->|Interacts with UI| UI[React Components]
-        UI -->|Profile & Theme Data| LocalStorage[(Browser LocalStorage)]
-        UI -->|Chat Queries| Chatbot[AI Help Chatbot Widget]
-    end
+```mermaid
+flowchart TD
+    UI["React UI<br/>Login, booking, admin"]
+    API["Axios API call"]
+    Auth["Auth controller<br/>Login, JWT auth"]
+    Rental["Rental controller<br/>Bookings, fleet"]
+    Service["Service layer<br/>Business logic"]
+    Repo["Repository layer<br/>Spring Data JPA"]
+    DB[("MySQL database<br/>Bikes, riders, bookings")]
 
-    %% Communication Layer
-    Chatbot -->|API Requests| API[Axios API Client]
-    UI -->|REST Calls / JSON| API
-
-    %% Backend Layer
-    subgraph Server Layer [Backend - Spring Boot REST API]
-        API -->|HTTP / REST| Controller[Spring Boot Controllers]
-        Controller -->|Business Logic| Service[Service Layer]
-        Service -->|Data Persistence| JPA[Spring Data JPA / Hibernate]
-    end
-
-    %% External & Database Layer
-    subgraph Storage & External Services
-        JPA -->|Reads/Writes| DB[(MySQL / H2 Database)]
-        Chatbot -.->|Prompt / Response| LLM[Groq / OpenAI LLM API]
-    end
-
-    %% Admin Feedback Loop
-    Controller -->|Support Tickets / Bookings| AdminPanel[Admin Dashboard]
-    AdminPanel -->|Accept/Reject / Drop-off| UI
+    UI --> API
+    API --> Auth
+    API --> Rental
+    Auth --> Service
+    Rental --> Service
+    Service --> Repo
+    Repo --> DB
+```
 
 ## 📁 Project structure
 
