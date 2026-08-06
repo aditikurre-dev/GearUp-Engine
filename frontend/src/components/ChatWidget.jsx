@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import API from './api';
+import API from '../api';
 
 export default function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import API from './api';
+import API from '../api';
 
 export default function ForgotPassword() {
     const [username, setUsername] = useState('');
