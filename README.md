@@ -21,60 +21,108 @@ Book. Ride. Return. All in a few clicks.
 
 **GearUp-Engine** is a full-stack motorbike rental platform — a Spring Boot REST API paired with a React SPA. It gives riders fast, no-friction booking, and gives operators the core tools they need to run a fleet: inventory, bookings, users, and payments, built to scale from a single shop to a city-wide service.
 
-## Features
+## Problem Statement
 
-1. User Authentication & Profile Management
-Secure Login System: Role-based access control for normal riders and admin users.
+Traditional motorbike rental operations and standard commercial apps often struggle with slow paperwork, lack of secure user verification, and poor communication when customers need to extend their bookings. Furthermore, independent fleet owners lack flexible, low-commission control systems to track active trips in real time, manage customer support tickets, and handle mid-trip changes smoothly.
 
-User-Scoped Profiles: Individual user profiles featuring unique, isolated profile picture/avatar uploading to prevent cross-account overlap.
+## Proposed Solution
 
-2. Booking & Rental History Dashboard
-Active Bookings Tracker: Real-time overview of current bike rentals, pick-up dates, drop-off dates, and duration calculations.
+GearUp-Engine provides an all-in-one digital platform featuring a Spring Boot REST API backend and a React single-page application frontend. It replaces manual processes with secure multi-tier OTP authentication, real-time booking and extension workflows, and an AI-powered chat assistant that instantly handles customer inquiries while automatically routing complex support tickets to a centralized admin control panel.
 
-Comprehensive History: Complete log of past and completed trips with status badges.
+## Key Features
 
-3. Dynamic Date Extensions & Approvals
-Seamless Extension Requests: Riders can request date extensions directly from their dashboard.
+### Authentication & User Security
+* **User Registration:** Username/Email/Password
+* **Email Verification Code:** Two-step verification process sending a 6-digit OTP to the user's email inbox using Spring's JavaMailSender.
+* **Phone Verification Code:** Separate mobile verification layer utilizing a 6-digit phone OTP generation and verification flow.
+* **Aadhaar Validation:** Built-in validation checks integrated into user onboarding to verify identity documents.
+* **Driving License Validation:** Verification mechanism capturing and validating official driving license credentials for secure rentals.
+* **Confirm Password Match:** Mandatory client and server-side validation.
+* **Username/Password Login:** Secure authentication process validating user credentials against stored database records.
+* **Forgot Password Flow:** Account recovery mechanism requiring a matching username and email pair to trigger a secure reset link sent directly to the user's email.
 
-Admin Verification Workflow: Admins can review, Accept, or Reject incoming extension requests with automated status updates.
+### Fleet & Booking Management
 
-Line-by-Line Extension Tracking: Full audit history logging multiple extension charges and days independently per booking.
+* **Fleet Inventory Display:** Browse all available motorbikes with real-time availability status and a direct Book Now action button.
 
-4. Automated Extension Payments
-Integrated Payment Flow: Seamless navigation to secure extension checkouts (Confirm & Pay).
+* **Reservation Lifecycle:** Seamless booking flow capturing specific pick-up and drop-off dates and schedules.
 
-Instant Calculation: Dynamic computation of extra daily charges and updated total amounts.
+* **Payment Processing:** Integrated success state confirming payment completion upon successful booking checkout.
 
-5. AI-Powered Help Chatbot
-Instant Support Assistant: A floating chat widget helping users navigate common concerns.
+* **Mid-Trip Date Extensions:** Dedicated extension workflow enabling riders to request extra rental days for ongoing trips.
 
-Topic-Based Ticketing: Riders can select issues like Cancel Booking, Refund Pending, Bike Complaint, or Other Queries.
+* **Admin Review Queue:** Administrative control mechanism allowing operators to review, accept, or reject incoming date extension requests dynamically.
 
-Live AI Integration: Powered by LLMs to answer support questions contextually and automatically route unresolved queries to the admin control panel.
+### User Profile Page & Activities
 
-6. Admin Control Panel
-System-Wide Oversight: Centralized dashboard for tracking all active rider bookings and trip details.
+* **View Profile:** Easily see personal account details and verified IDs saved during signup (like username, email, Aadhaar, and driving license).
 
-Live Support Ticketing Hub: Real-time queue of support queries from the chatbot, allowing admins to instantly dispatch resolutions, process refunds, or cancel bookings.
+* **Edit Profile:** A simple interface to update personal info and account details whenever needed.
 
-Trip Completion (Drop-off): Ability to mark rentals as completed and close active cycles.
+* **Profile Picture & Avatars:** Choose, upload, or pick preset avatar images to personalize your account profile.
 
-7. Dark Mode Support
-Theme Customization: Fully integrated light and dark mode styling with persistent user preferences across sessions.
+* **Past Trip History:** A complete log of past bike rentals to easily review previous bookings, drop-off dates, and completed trips.
+
+* **Request Date Extensions:** An interactive feature allowing riders to directly ask admins to extend their bike drop-off dates.
+
+### AI Support Chatbot
+
+* **Topic-Based Support Routing:** Streamlined categorization for specific user pain points, including:
+
+**Cancel Booking:** Direct automated assistance for cancelling active reservations.
+
+**Pending Refunds:** Quick-check inquiry routing for tracking financial return statuses.
+
+**Bike Complaints:** Dedicated logging options for reporting vehicle mechanical issues or cleanliness feedback.
+
+**Other Inquiries:** General troubleshooting and platform guidance.
+
+* **Admin Review & Response:** Admins can view all incoming queries in one place, take action, and send updates or solutions back to the user through the platform.
+
+### Admin Control Panel
+
+* **Extend Bookings:** Admins can easily approve or reject requests from riders who want to keep their bikes longer.
+
+* **Return Bikes:** Admins can mark a trip as finished when a bike is returned, which automatically adds it back to the available inventory.
+
+* **Resolve Support Tickets:** Admins can view and respond to chat questions (like cancellations, refunds, or complaints) sent from the AI chatbot.
+
+* **Manage Users:** Admins have full access to view rider profiles, account info, and past trip history.
+
+### Dark & Light Mode
+
+Users can easily switch between light and dark themes, and the app remembers their choice even after closing or refreshing.
 
 > Building something specific? Open an issue or check the [roadmap](#-roadmap) — contributions are welcome.
 
 ## 🛠 Tech stack
 
-| Category | Technology / Tool | Purpose |
-| :--- | :--- | :--- |
-| **Frontend** | React.js (v18+) | Component-based UI and single-page routing |
-| **Routing** | React Router DOM | Client-side navigation across dashboards and gateways |
-| **Styling** | CSS Modules / Inline UI | Responsive layouts & Light/Dark mode themes |
-| **Backend** | Java 17+ & Spring Boot | Enterprise REST APIs and application logic |
-| **ORM & DB** | Spring Data JPA / H2 / MySQL | Database management and entity persistence |
-| **State / Cache** | Browser LocalStorage | Session management and isolated user-scoped profiles |
-| **AI / Support** | Groq / OpenAI LLM APIs | Intelligent chatbot for instant user concern resolution |
+### Frontend
+
+| Technology | Purpose |
+| :--- | :--- |
+| React.js (v18+) | User Interface |
+| Vite | Fast development and build tool |
+| React Router DOM | Page routing |
+| Axios | API communication |
+| CSS | Custom styling, theme handling, and responsive UI |
+
+### Backend
+
+| Technology | Purpose |
+| :--- | :--- |
+| Java 17+ | object-oriented programming language |
+| Spring Boot 3.x | application framework |
+| Spring Mail (`JavaMailSender`) | email communication and SMTP integration |
+| Maven | Build automation and dependency management tool |
+
+### Database
+
+| Technology | Purpose |
+| :--- | :--- |
+| MySQL Server | Relational Database Management System - RDBMS |
+| Spring Data JPA / Hibernate | ORM & Persistence Framework |
+| MySQL Workbench | GUI-based database administration tools |
 
 ---
 
@@ -158,6 +206,45 @@ GearUp-Engine/
 
 *(Adjust this tree once your actual folder layout is finalized — this reflects a typical Spring Boot + React split.)*
 
+## Environment Variables
+
+**Backend for Local Development:**
+
+Spring Boot utilizes `application.properties` (located in `src/main/resources/`) to manage configuration settings and local development variables.
+
+```properties
+spring.application.name=ApiRentalMotorcycle
+
+# Server Configuration
+server.port=8080
+server.error.whitelabel.enabled=false
+
+# Database Connection (MySQL & Spring Data JPA)
+spring.datasource.url=jdbc:mysql://localhost:3306/your_database_name?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=your_database_password
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Email & Two-Step Verification (SMTP / JavaMailSender)
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=your_email@gmail.com
+spring.mail.password=your_email_app_password
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# Admin & Security Default Credentials
+admin.default.username=admin
+admin.default.password=admin123
+
+```
+**Frontend for Local Development:**
+```env
+# Base URL for communicating with your Spring Boot backend REST APIs
+VITE_API_BASE_URL=http://localhost:8080
+```
 ## Installation and Setup
 
 ### Prerequisites
@@ -166,40 +253,37 @@ GearUp-Engine/
 - Springboot
 - MySQL Server
 - Git
-- VS Code / Eclipse
+- VS Code
+- Eclipse
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/aditikurre-dev/gearUp-Engine.git
+git clone <your-repository-url>
 cd gearUp-Engine
 ```
 
-### 2. Backend setup
+### 2. Start MySQL
+```bash
+mysql://localhost:3306/rentaldb
+```
+
+### 3. Backend setup
 
 ```bash
 cd backend
 ```
-
-Configure your database in `src/main/resources/application.properties`:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/gearup_engine
-spring.datasource.username=your_db_user
-spring.datasource.password=your_db_password
-spring.jpa.hibernate.ddl-auto=update
-jwt.secret=your_jwt_secret
-```
-
 Run the backend:
 
 ```bash
 mvn spring-boot:run
 ```
+The API will be available at 
+```bash
+http://localhost:8080
+```
 
-The API will be available at `http://localhost:8080`.
-
-### 3. Frontend setup
+### 4. Frontend setup
 
 ```bash
 cd ../frontend
@@ -207,52 +291,100 @@ npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173` (or `http://localhost:3000`, depending on your setup).
+The app will be available at 
+```bash
+http://localhost:5173
+```
 
-## 📡 API overview
+## Application Routes
 
-| Method | Endpoint | Description | Auth required |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Register a new user | No |
-| `POST` | `/api/auth/login` | Log in and receive a JWT | No |
-| `GET` | `/api/bikes` | List all available bikes | No |
-| `GET` | `/api/bikes/{id}` | Get details for a specific bike | No |
-| `POST` | `/api/bikes` | Add a new bike to the fleet | Admin |
-| `PUT` | `/api/bikes/{id}` | Update bike details | Admin |
-| `DELETE` | `/api/bikes/{id}` | Remove a bike from the fleet | Admin |
-| `POST` | `/api/bookings` | Create a new booking | Rider |
-| `GET` | `/api/bookings/my` | View your booking history | Rider |
-| `PUT` | `/api/bookings/{id}/cancel` | Cancel a booking | Rider |
+### # Public & Authentication Routes
+| Route | Description | Component |
+| :--- | :--- | :--- |
+| `/login` | User login portal | Public |
+| `/register` | New user sign-up page |Public |
+| `/forgot-password` | Account recovery trigger page | Public |
+| `/reset-password` | Set a new password | Public |
+
+### # Rider & Fleet Management Routes
+| Route | Description | Component |
+| :--- | :--- | :--- |
+| `/fleet` | Browse available motorbikes | Rider / Authenticated |
+| `/booking` | Select pick-up/drop-off schedules | Rider |
+| `/payment` | Process initial booking payment | Rider |
+| `/payment-success` | Booking confirmation screen | Rider |
+| `/profile` | View profile, avatars, and history | Rider |
+
+### # Booking Extension Routes
+| Route | Description | Component |
+| :--- | :--- | :--- |
+| `/extend-booking` | Request extra rental days | Rider |
+| `/extension-payment` | Pay for booking extensions | Rider |
+| `/extension-success` | Extension payment confirmation | Rider |
+
+### # Administrator & Oversight Routes
+| Route | Description | Component |
+| :--- | :--- | :--- |
+| `/admin-dashboard` | Manage fleet, extensions, and tickets | Admin Only |
+| `/rider-details/:username` | View specific rider history | Admin Only |
+| `/rider-details/:username` | View specific rider history | Admin Only |
+| `/chat-widget` | AI support chat assistant. | Rider / Authenticated |
+
+## Backend API Endpoints
+
+### # Authentication
+
+| Method | EndPoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/api/auth/logout` | Invalidates current user session and logs out. |
+| **POST** | `/api/auth/login` | Authenticates user credentials and creates a session. |
+| **POST** | `/api/auth/register` | Registers a new user account in the database. |
+| **POST** | `/api/auth/send-otp` | Generates and sends a 6-digit phone OTP. |
+| **POST** | `/api/auth/verify-otp` | Verifies the entered 6-digit phone OTP. |
+| **POST** | `/api/auth/send-email-otp` | Generates and emails a 6-digit email OTP. |
+| **POST** | `/api/auth/verify-email-otp` | Verifies the entered 6-digit email OTP. |
+| **POST** | `/api/auth/verify-email` | Validates username/email pair and triggers a password reset link. |
+| **POST** | `/api/auth/forgot-password` | Updates and saves the user's new password. |
+
+### # User & Fleet Endpoints
+| Method | EndPoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/api/rentals/fleet` | Get all available motorbikes. |
+| **POST** | `/api/rentals/book` | Process a new booking or update existing. |
+| **GET** | `/api/rentals/trips` | Get past trip history for a user. |
+| **PUT** | `/api/rentals/return/{resId}` | Return a rented bike. |
+| **POST** | `/api/rentals/request-extension` | Submit a rental date extension request. |
+| **POST** | `/api/rentals/extend` | Finalize and pay for an extension. |
+| **POST** | `/api/rentals/forgot-password` | Reset password using email. |
+| **POST** | `/api/rentals/support/request` | Submit an AI/support request ticket. |
+| **GET** | `/api/rentals/user/profile` | Fetch user profile details. |
+| **POST** | `/api/rentals/register` | Register a new user. |
+| **PUT** | `/api/rentals/user/update` | Update user profile information. |
+
+### # Admin Endpoints
+| Method | EndPoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/api/rentals/admin/users` | Fetch all registered users. |
+| **GET** | `/api/rentals/admin/bookings` | Fetch all platform bookings. |
+| **POST** | `/api/rentals/admin/complete-booking` | Complete booking and restore fleet stock. |
+| **POST** | `/api/rentals/admin/accept-extension` | Accept rider's date extension request. |
+| **POST** | `/api/rentals/admin/reject-extension` | Reject rider's date extension request. |
+| **GET** | `/api/rentals/admin/support-requests` | Fetch all pending support tickets. |
 
 *(Update this table as your controllers evolve — it's meant as a starting reference.)*
 
-## 🗺 Roadmap
+## Future Scope & Enhancements
 
-- [ ] Real-time GPS tracking for active rentals
-- [ ] In-app payment gateway integration
-- [ ] Loyalty points / rewards for frequent riders
-- [ ] Multi-language support
-- [ ] Mobile app (React Native)
+* **Add Real Payment Gateway Integration**
+* **Add JWT & OAuth2 Authentication**
+* **SMS Gateway Integration:**
+* **Automated Late Fee Calculations:** 
+* **GPS Fleet Tracking:**
+* **Advanced Analytics Dashboard:**
 
-## 🤝 Contributing
+## Conclusion
 
-Contributions, issues, and feature requests are welcome!
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a pull request
-
-Please open an issue first for major changes so we can discuss what you'd like to do.
-
-## 📄 License
-
-Distributed under the MIT License. See [`LICENSE`](./LICENSE) for more information.
-
-## 📬 Contact
-
-Have questions or ideas? Open an issue on this repo, or reach out directly.
+This project is a full-stack motorcycle rental platform built with a React frontend and a Spring Boot with MySQL backend. It features secure multi-step verification (email/phone OTP and identity tracking), real-time fleet inventory management, role-based access control, an AI-powered support chatbot, and a complete admin dashboard for seamless booking operations.
 
 ---
 
