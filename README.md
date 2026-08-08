@@ -93,7 +93,7 @@ GearUp-Engine provides an all-in-one digital platform featuring a Spring Boot RE
 
 Users can easily switch between light and dark themes, and the app remembers their choice even after closing or refreshing.
 
-## 🛠 Tech stack
+## Tech stack
 
 ### Frontend
 
