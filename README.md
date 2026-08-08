@@ -69,13 +69,13 @@ GearUp-Engine provides an all-in-one digital platform featuring a Spring Boot RE
 
 * **Topic-Based Support Routing:** Streamlined categorization for specific user pain points, including:
 
-**Cancel Booking:** Direct automated assistance for cancelling active reservations.
+    **Cancel Booking:** Direct automated assistance for cancelling active reservations.
 
-**Pending Refunds:** Quick-check inquiry routing for tracking financial return statuses.
+    **Pending Refunds:** Quick-check inquiry routing for tracking financial return statuses.
 
-**Bike Complaints:** Dedicated logging options for reporting vehicle mechanical issues or cleanliness feedback.
+    **Bike Complaints:** Dedicated logging options for reporting vehicle mechanical issues or cleanliness feedback.
 
-**Other Inquiries:** General troubleshooting and platform guidance.
+    **Other Inquiries:** General troubleshooting and platform guidance.
 
 * **Admin Review & Response:** Admins can view all incoming queries in one place, take action, and send updates or solutions back to the user through the platform.
 
@@ -92,8 +92,6 @@ GearUp-Engine provides an all-in-one digital platform featuring a Spring Boot RE
 ### Dark & Light Mode
 
 Users can easily switch between light and dark themes, and the app remembers their choice even after closing or refreshing.
-
-> Building something specific? Open an issue or check the [roadmap](#-roadmap) — contributions are welcome.
 
 ## 🛠 Tech stack
 
@@ -204,8 +202,6 @@ GearUp-Engine/
 └── README.md
 ```
 
-*(Adjust this tree once your actual folder layout is finalized — this reflects a typical Spring Boot + React split.)*
-
 ## Environment Variables
 
 **Backend for Local Development:**
@@ -298,7 +294,7 @@ http://localhost:5173
 
 ## Application Routes
 
-### # Public & Authentication Routes
+### Public & Authentication Routes
 | Route | Description | Component |
 | :--- | :--- | :--- |
 | `/login` | User login portal | Public |
@@ -306,7 +302,7 @@ http://localhost:5173
 | `/forgot-password` | Account recovery trigger page | Public |
 | `/reset-password` | Set a new password | Public |
 
-### # Rider & Fleet Management Routes
+### Rider & Fleet Management Routes
 | Route | Description | Component |
 | :--- | :--- | :--- |
 | `/fleet` | Browse available motorbikes | Rider / Authenticated |
@@ -315,14 +311,14 @@ http://localhost:5173
 | `/payment-success` | Booking confirmation screen | Rider |
 | `/profile` | View profile, avatars, and history | Rider |
 
-### # Booking Extension Routes
+### Booking Extension Routes
 | Route | Description | Component |
 | :--- | :--- | :--- |
 | `/extend-booking` | Request extra rental days | Rider |
 | `/extension-payment` | Pay for booking extensions | Rider |
 | `/extension-success` | Extension payment confirmation | Rider |
 
-### # Administrator & Oversight Routes
+### Administrator & Oversight Routes
 | Route | Description | Component |
 | :--- | :--- | :--- |
 | `/admin-dashboard` | Manage fleet, extensions, and tickets | Admin Only |
@@ -332,7 +328,7 @@ http://localhost:5173
 
 ## Backend API Endpoints
 
-### # Authentication
+### Authentication
 
 | Method | EndPoint | Description |
 | :--- | :--- | :--- |
@@ -346,7 +342,7 @@ http://localhost:5173
 | **POST** | `/api/auth/verify-email` | Validates username/email pair and triggers a password reset link. |
 | **POST** | `/api/auth/forgot-password` | Updates and saves the user's new password. |
 
-### # User & Fleet Endpoints
+### User & Fleet Endpoints
 | Method | EndPoint | Description |
 | :--- | :--- | :--- |
 | **GET** | `/api/rentals/fleet` | Get all available motorbikes. |
@@ -361,7 +357,7 @@ http://localhost:5173
 | **POST** | `/api/rentals/register` | Register a new user. |
 | **PUT** | `/api/rentals/user/update` | Update user profile information. |
 
-### # Admin Endpoints
+### Admin Endpoints
 | Method | EndPoint | Description |
 | :--- | :--- | :--- |
 | **GET** | `/api/rentals/admin/users` | Fetch all registered users. |
@@ -370,8 +366,6 @@ http://localhost:5173
 | **POST** | `/api/rentals/admin/accept-extension` | Accept rider's date extension request. |
 | **POST** | `/api/rentals/admin/reject-extension` | Reject rider's date extension request. |
 | **GET** | `/api/rentals/admin/support-requests` | Fetch all pending support tickets. |
-
-*(Update this table as your controllers evolve — it's meant as a starting reference.)*
 
 ## Future Scope & Enhancements
 
@@ -387,7 +381,3 @@ http://localhost:5173
 This project is a full-stack motorcycle rental platform built with a React frontend and a Spring Boot with MySQL backend. It features secure multi-step verification (email/phone OTP and identity tracking), real-time fleet inventory management, role-based access control, an AI-powered support chatbot, and a complete admin dashboard for seamless booking operations.
 
 ---
-
-<div align="center">
-Built with 🏍️ by the GearUp-Engine team
-</div>
